@@ -3,7 +3,7 @@
 ///гора///
 void mound_on_field(char * const line, struct Field *field, struct Dino *dino) {
     char direction[15];
-    if (sscanf(line, "MOUND %s", &direction) == 1) {
+    if (sscanf(line, "MOUND %15s", &direction) == 1) {
         int target_x = dino->x;
         int target_y = dino->y;
         
@@ -51,7 +51,7 @@ void mound_on_field(char * const line, struct Field *field, struct Dino *dino) {
 void dig_on_field(char * const line, struct Field *field, struct Dino *dino) {
     char direction[15];
     
-    if (sscanf(line, "DIG %s", &direction) == 1) {
+    if (sscanf(line, "DIG %15s", &direction) == 1) {
         int target_x = dino->x;
         int target_y = dino->y;
 
@@ -101,7 +101,7 @@ void dig_on_field(char * const line, struct Field *field, struct Dino *dino) {
 void tree_on_field(char * const line, struct Field *field, struct Dino *dino){
     char direction[15];
 
-    if (sscanf(line, "GROW %s", &direction) == 1) {
+    if (sscanf(line, "GROW %15s", &direction) == 1) {
         int target_x = dino->x;
         int target_y = dino->y;
 
@@ -156,7 +156,7 @@ void tree_on_field(char * const line, struct Field *field, struct Dino *dino){
 void rock_on_field(char * const line, struct Field *field, struct Dino *dino){
     char direction[15];
 
-    if (sscanf(line, "MAKE %s", &direction) == 1) {
+    if (sscanf(line, "MAKE %15s", &direction) == 1) {
         int target_x = dino->x;
         int target_y = dino->y;
 
@@ -211,7 +211,7 @@ void rock_on_field(char * const line, struct Field *field, struct Dino *dino){
 void push_rock(char * const line, struct Field *field, struct Dino *dino) {
     char direction[15];
     
-    if (sscanf(line, "PUSH %s", direction) == 1) {
+    if (sscanf(line, "PUSH %15s", direction) == 1) {
         int rock_x = dino->x;
         int rock_y = dino->y;
         int push_x, push_y;
@@ -281,7 +281,7 @@ void push_rock(char * const line, struct Field *field, struct Dino *dino) {
 void cut_tree(char * const line, struct Field *field, struct Dino *dino) {
     char direction[15];
     
-    if (sscanf(line, "CUT %s", direction) == 1) {
+    if (sscanf(line, "CUT %15s", direction) == 1) {
         int tree_x = dino->x;
         int tree_y = dino->y;
 

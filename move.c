@@ -4,7 +4,7 @@
 void move_dino_on_field(char * const line, struct Field *field, struct Dino *dino, FILE *output_file,FILE *code_file) {
     char direction[10];
 
-    if (sscanf(line, "MOVE %s", direction) == 1) {
+    if (sscanf(line, "MOVE %10s", direction) == 1) {
         int target_x = dino->x;
         int target_y = dino->y;
         
@@ -61,7 +61,7 @@ void jump_dino_on_field(char * const line, struct Field *field, struct Dino *din
     char direction[15];
     int steps;
 
-    if (sscanf(line, "JUMP %s %d", &direction, &steps) == 2) {
+    if (sscanf(line, "JUMP %15s %d", &direction, &steps) == 2) {
         if (steps <= 0) {
             printf("ERROR! Jump steps must be positive\n");
             return;
