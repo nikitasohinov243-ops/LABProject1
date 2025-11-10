@@ -3,8 +3,8 @@
 ///обработка движений///
 void move_dino_on_field(char * const line, struct Field *field, struct Dino *dino, FILE *output_file,FILE *code_file) {
     char direction[10];
-    
-    if (sscanf(line, "MOVE %9s", direction) == 1) {
+
+    if (sscanf(line, "MOVE %s", direction) == 1) {
         int target_x = dino->x;
         int target_y = dino->y;
         
@@ -22,7 +22,6 @@ void move_dino_on_field(char * const line, struct Field *field, struct Dino *din
         } 
         else {
             printf("ERROR! Unknown direction: %s\n", direction);
-            
             return;
         }
         
@@ -116,6 +115,14 @@ int check_jump_path(struct Field *field, struct Dino *dino, char *direction, int
             else if (strcmp(direction, "DOWN") == 0) current_y = (current_y - 1 + field->height) % field->height;
             else if (strcmp(direction, "LEFT") == 0) current_x = (current_x + 1) % field->width;
             else if (strcmp(direction, "RIGHT") == 0) current_x = (current_x - 1 + field->width) % field->width;
+
+            if (field->tiles[current_y][current_x] == '%') {
+                printf("ERROR! Dino fell into pit at (%d, %d) after hitting mound! Game over.\n", current_x, current_y);
+                fprintf(output_file, "GAME OVER! Dino fell into pit at (%d, %d) after hitting mound\n", current_x, current_y);
+                fclose(output_file);
+                fclose(code_file);
+                exit(1);
+            }
             
             *final_x = current_x;
             *final_y = current_y;

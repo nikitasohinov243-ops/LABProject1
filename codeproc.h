@@ -57,5 +57,5 @@ void exec_file(char *const, struct Field *, struct Dino *, FILE *, FILE *);
 
 int load_field_from_file(char * const, struct Field *, struct Dino *, FILE *, FILE *);
 
-//подсчет слов//
+//Проверка команд//
 int count_words(char *const, int);

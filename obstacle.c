@@ -3,7 +3,6 @@
 ///гора///
 void mound_on_field(char * const line, struct Field *field, struct Dino *dino) {
     char direction[15];
-    
     if (sscanf(line, "MOUND %s", &direction) == 1) {
         int target_x = dino->x;
         int target_y = dino->y;
@@ -101,7 +100,7 @@ void dig_on_field(char * const line, struct Field *field, struct Dino *dino) {
 //дерево//
 void tree_on_field(char * const line, struct Field *field, struct Dino *dino){
     char direction[15];
-    
+
     if (sscanf(line, "GROW %s", &direction) == 1) {
         int target_x = dino->x;
         int target_y = dino->y;
@@ -156,7 +155,7 @@ void tree_on_field(char * const line, struct Field *field, struct Dino *dino){
 //камень//
 void rock_on_field(char * const line, struct Field *field, struct Dino *dino){
     char direction[15];
-    
+
     if (sscanf(line, "MAKE %s", &direction) == 1) {
         int target_x = dino->x;
         int target_y = dino->y;
@@ -193,7 +192,7 @@ void rock_on_field(char * const line, struct Field *field, struct Dino *dino){
             printf("ERROR! Cannot MAKE rock on dig\n");
             return;
         }
-        else if (target_cell == '_') {
+        else if (target_cell == '_' || ('a' <= target_cell && 'z' >= target_cell)) {
             field->tiles[target_y][target_x] = '@';
             printf("MAKE rock at (%d, %d)\n", target_x, target_y);
         }
@@ -208,6 +207,7 @@ void rock_on_field(char * const line, struct Field *field, struct Dino *dino){
     }
 }
 
+//пинаю камень//
 void push_rock(char * const line, struct Field *field, struct Dino *dino) {
     char direction[15];
     
@@ -215,7 +215,6 @@ void push_rock(char * const line, struct Field *field, struct Dino *dino) {
         int rock_x = dino->x;
         int rock_y = dino->y;
         int push_x, push_y;
-        char color_cell = '_';
 
         if (strcmp(direction, "UP") == 0) {
             rock_y = (dino->y - 1 + field->height) % field->height;
@@ -278,6 +277,7 @@ void push_rock(char * const line, struct Field *field, struct Dino *dino) {
     }
 }
 
+//срезаю дерево//
 void cut_tree(char * const line, struct Field *field, struct Dino *dino) {
     char direction[15];
     
@@ -303,26 +303,14 @@ void cut_tree(char * const line, struct Field *field, struct Dino *dino) {
         }
         
         if (field->tiles[tree_y][tree_x] != '&') {
-            printf("ERROR! No rock to push at (%d, %d)\n", tree_x, tree_y);
+            printf("ERROR! No tree to cut at (%d, %d)\n", tree_x, tree_y);
             return;
         }
 
-        int target_x = (tree_x + field->width) % field->width;
-        int target_y = (tree_y + field->height) % field->height;
-        
-        char target_cell = field->tiles[target_y][target_x];
-        
-        if (target_cell == '^' || target_cell == '%' || target_cell == '@') {
-            printf("ERROR! Cannot cut obstacle at (%d, %d)\n", target_x, target_y);
-            return;
-        }
-
-        else if (target_cell == '&') {
-            field->tiles[target_y][target_x] = '_';
-            printf("Cut tree from (%d, %d)\n", tree_x, tree_y);
-        }
+        field->tiles[tree_y][tree_x] = '_';
+        printf("Cut tree from (%d, %d)\n", tree_x, tree_y);
         
     } else {
-        printf("ERROR! Expected 'PUSH direction'\n");
+        printf("ERROR! Expected 'CUT direction'\n");
     }
 }

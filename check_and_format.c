@@ -36,9 +36,6 @@ void exec_file(char * const name_file, struct Field *field, struct Dino *dino, F
 
     printf("=== Executing commands from file: %s ===\n", name_file);
     
-    int exec_size_defined = 0;
-    int exec_start_defined = 0;
-    
     while (fgets(line, sizeof(line), exec_fp)) {
         line_number++;
         
@@ -191,8 +188,7 @@ int load_field_from_file(char * const name_file, struct Field *field, struct Din
             }
             if (!count_words(line, need_count)){
                 printf("ERROR! too many arguments! LINE: %d", line_number);
-                fclose(code_file);
-                fclose(output_file);
+                fclose(load_fp);
                 return 0;
             }
             move_dino_on_field(line, field, dino, output_file,code_file);
@@ -206,8 +202,6 @@ int load_field_from_file(char * const name_file, struct Field *field, struct Din
             }
             if (!count_words(line, need_count)){
                 printf("ERROR! too many arguments! LINE: %d", line_number);
-                fclose(code_file);
-                fclose(output_file);
                 return 0;
             }
             jump_dino_on_field(line, field, dino, output_file,code_file);
@@ -221,8 +215,7 @@ int load_field_from_file(char * const name_file, struct Field *field, struct Din
             }
             if (!count_words(line, need_count)){
                 printf("ERROR! too many arguments! LINE: %d", line_number);
-                fclose(code_file);
-                fclose(output_file);
+                fclose(load_fp);
                 return 0;
             }
             paint_field(line, field, dino);
@@ -236,8 +229,7 @@ int load_field_from_file(char * const name_file, struct Field *field, struct Din
             }
             if (!count_words(line, need_count)){
                 printf("ERROR! too many arguments! LINE: %d", line_number);
-                fclose(code_file);
-                fclose(output_file);
+                fclose(load_fp);
                 return 0;
             }
             mound_on_field(line, field, dino);
@@ -251,8 +243,7 @@ int load_field_from_file(char * const name_file, struct Field *field, struct Din
             }
             if (!count_words(line, need_count)){
                 printf("ERROR! too many arguments! LINE: %d", line_number);
-                fclose(code_file);
-                fclose(output_file);
+                fclose(load_fp);
                 return 0;
             }
             dig_on_field(line, field, dino);
@@ -266,8 +257,7 @@ int load_field_from_file(char * const name_file, struct Field *field, struct Din
             }
             if (!count_words(line, need_count)){
                 printf("ERROR! too many arguments! LINE: %d", line_number);
-                fclose(code_file);
-                fclose(output_file);
+                fclose(load_fp);
                 return 0;
             }
             tree_on_field(line, field, dino);
@@ -281,8 +271,7 @@ int load_field_from_file(char * const name_file, struct Field *field, struct Din
             }
             if (!count_words(line, need_count)){
                 printf("ERROR! too many arguments! LINE: %d", line_number);
-                fclose(code_file);
-                fclose(output_file);
+                fclose(load_fp);
                 return 0;
             }
             cut_tree(line, field, dino);
@@ -296,8 +285,7 @@ int load_field_from_file(char * const name_file, struct Field *field, struct Din
             }
             if (!count_words(line, need_count)){
                 printf("ERROR! too many arguments! LINE: %d", line_number);
-                fclose(code_file);
-                fclose(output_file);
+                fclose(load_fp);
                 return 0;
             }
             rock_on_field(line, field, dino);
@@ -311,8 +299,7 @@ int load_field_from_file(char * const name_file, struct Field *field, struct Din
             }
             if (!count_words(line, need_count)){
                 printf("ERROR! too many arguments! LINE: %d", line_number);
-                fclose(code_file);
-                fclose(output_file);
+                fclose(load_fp);
                 return 0;
             }
             push_rock(line, field, dino);
